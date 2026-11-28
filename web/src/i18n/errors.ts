@@ -15,13 +15,13 @@ export function errorTranslationKey(error: ErrorBody): TranslationKey {
 export function translatedApiError(error: ErrorBody, fallback?: string): string {
   const key = errorTranslationKey(error);
   if (key === 'errors.UNKNOWN' && fallback) return fallback;
-  return i18n.t(key, error.body?.fieldErrors ? Object.values(error.body.fieldErrors)[0]?.args : undefined);
+  return i18n.t(key, Object.values(error.body?.fieldErrors ?? {})[0]?.args ?? {});
 }
 
 export function translatedFieldErrors(body: ApiError['body']): Record<string, string> {
   if (!body.fieldErrors) return {};
   return Object.fromEntries(Object.entries(body.fieldErrors).map(([field, issue]) => [
     field,
-    i18n.t(isApiErrorCode(issue.code) ? `apiErrors.${issue.code}` : 'errors.VALIDATION_ERROR', issue.args),
+    i18n.t(isApiErrorCode(issue.code) ? `apiErrors.${issue.code}` : 'errors.VALIDATION_ERROR', issue.args ?? {}),
   ]));
 }

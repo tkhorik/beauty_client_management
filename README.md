@@ -361,7 +361,7 @@ revisions. It never validates credentials against provider APIs. Approved test,
 translation and documented-development matches are bound to exact paths, rules,
 line spans and content hashes in `config/quality/secret-exceptions.json`. Changed,
 stale or expired entries fail; no whole-file/rule allowlist is used. These entries
-expire after **2026-11-26 UTC** and require review before renewal.
+expire after **2026-12-28 UTC** and require review before renewal.
 
 OSV scans `web/package-lock.json`, `backend/gradle.lockfile`, and
 `android/app/gradle.lockfile`. Missing inventories fail. This does not cover OS
