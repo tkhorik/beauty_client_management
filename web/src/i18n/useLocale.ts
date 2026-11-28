@@ -12,6 +12,6 @@ export function useLocale(): LocaleContextValue {
 /** A typed façade keeps feature code from inventing arbitrary catalog keys. */
 export function useAppTranslation() {
   const { t: rawT } = useTranslation();
-  const t = useCallback((key: TranslationKey, values?: Record<string, string | number>) => rawT(key, values), [rawT]);
+  const t = useCallback((key: TranslationKey, values: Record<string, string | number> = {}) => rawT(key, values), [rawT]);
   return { t };
 }
